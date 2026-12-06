@@ -21,7 +21,9 @@ const ITEMS: Array<NavItem & { group: 'Work' | 'Records' | 'Evidence' | 'System'
 ];
 
 export function navFor(role: Role | null): NavItem[] {
-  const home: NavItem = { href: role === 'customer' ? '/me' : '/', label: 'Home' };
+  // Staff start the day on what is waiting for them; a customer's home is their own verification.
+  const home: NavItem =
+    role === 'customer' ? { href: '/me', label: 'Home' } : { href: '/', label: 'Today' };
   const visible = ITEMS.filter((i) => role === null || canOpen(role, i.href));
   return role ? [home, ...visible] : visible;
 }
