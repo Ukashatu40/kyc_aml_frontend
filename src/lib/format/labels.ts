@@ -26,15 +26,15 @@ export const STATUS_LABEL: Record<VerificationStatus, string> = {
 export const STATUS_TONE: Record<VerificationStatus, Tone> = {
   NOT_STARTED: 'neutral',
   INITIATED: 'neutral',
-  DOCUMENTS_PENDING: 'attention',
+  DOCUMENTS_PENDING: 'waiting',
   DOCUMENTS_RECEIVED: 'neutral',
   VERIFICATION_IN_PROGRESS: 'neutral',
-  VENDOR_CALLBACK_AWAITED: 'attention',
+  VENDOR_CALLBACK_AWAITED: 'waiting',
   VERIFIED: 'ok',
   REJECTED: 'danger',
   ESCALATED_TO_MANUAL: 'attention',
   EXPIRED: 'danger',
-  RE_VERIFICATION_REQUIRED: 'attention',
+  RE_VERIFICATION_REQUIRED: 'waiting',
   SUSPENDED: 'danger',
 };
 

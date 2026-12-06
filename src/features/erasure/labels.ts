@@ -15,9 +15,9 @@ export const ERASURE_LABEL: Record<ErasureStatus, string> = {
 
 export const ERASURE_TONE: Record<ErasureStatus, Tone> = {
   RECEIVED: 'attention',
-  EVALUATING: 'attention',
-  PARTIALLY_EXECUTED: 'attention',
-  SCHEDULED: 'neutral',
+  EVALUATING: 'neutral',
+  PARTIALLY_EXECUTED: 'waiting',
+  SCHEDULED: 'waiting',
   COMPLETED: 'ok',
   REJECTED: 'danger',
 };
