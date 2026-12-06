@@ -60,15 +60,21 @@ test('the signed-in home shows navigation for the role and does not scroll sidew
   page,
 }) => {
   await signIn(page, 'Compliance');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Welcome');
+  // The fake backend serves no queue counts, so the work list falls back to its neutral heading
+  // and says each count is unavailable instead of showing a wrong number.
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('waiting');
+  await expect(page.getByRole('link', { name: /Possible sanctions matches/ })).toContainText(
+    'Couldn’t count these',
+  );
+  // The provider chain says in words which provider is paused.
+  await expect(page.getByRole('region', { name: 'Verification providers' })).toContainText(
+    /AML screening\s*Paused/,
+  );
   // On a narrow screen the navigation sits behind a Menu button.
   await openMenuIfCollapsed(page);
   await expect(
     page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'System' }),
   ).toBeVisible();
-  await expect(page.getByRole('region', { name: 'System' })).toContainText(
-    'Some providers are unavailable',
-  );
 
   expect((await axe(page)).violations).toEqual([]);
   const overflow = await page.evaluate(
