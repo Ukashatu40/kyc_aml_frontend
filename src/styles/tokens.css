@@ -1,0 +1,65 @@
+/*
+ * Design tokens. Colours are named for what they are made of, and every
+ * foreground/background pair used for text is checked against WCAG AA
+ * (tests/unit/contrast.test.ts parses this file). Dark theme is a token swap.
+ */
+:root {
+  --graphite: #101820;
+  --slate: #4a5a6a;
+  --mist: #f4f6f8;
+  --paper: #ffffff;
+  --rule: #d5dce3;
+  --verdigris: #0b6e6e;
+  --seal-green: #1b7f4b;
+  --amber: #a15c07;
+  --oxblood: #a3262a;
+
+  --canvas: var(--mist);
+  --surface: var(--paper);
+  --ink: var(--graphite);
+  --ink-muted: var(--slate);
+  --border: var(--rule);
+  --primary: var(--verdigris);
+  --on-primary: #ffffff;
+  --verified: var(--seal-green);
+  --attention: var(--amber);
+  --danger: var(--oxblood);
+  --focus: var(--verdigris);
+
+  --radius-control: 6px;
+  --radius-surface: 10px;
+  --shadow-raised: 0 1px 2px rgb(16 24 32 / 0.08);
+  --shadow-overlay: 0 12px 32px rgb(16 24 32 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --canvas: #0e1419;
+    --surface: #151d25;
+    --ink: #e6ebf0;
+    --ink-muted: #9aa9b7;
+    --border: #2a3642;
+    --primary: #4fb3b3;
+    --on-primary: #0e1419;
+    --verified: #5cc08a;
+    --attention: #e0a04a;
+    --danger: #f28b8f;
+    --focus: #4fb3b3;
+    --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.55);
+  }
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0e1419;
+  --surface: #151d25;
+  --ink: #e6ebf0;
+  --ink-muted: #9aa9b7;
+  --border: #2a3642;
+  --primary: #4fb3b3;
+  --on-primary: #0e1419;
+  --verified: #5cc08a;
+  --attention: #e0a04a;
+  --danger: #f28b8f;
+  --focus: #4fb3b3;
+}
