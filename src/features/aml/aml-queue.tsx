@@ -48,11 +48,18 @@ const LABEL: Record<Disposition, string> = {
   CLEARED: 'Cleared',
 };
 
+const EMPTY_TITLE: Record<Disposition, string> = {
+  PENDING: 'No matches are waiting',
+  UNDER_REVIEW: 'No matches held for review',
+  ESCALATED: 'No escalated matches',
+  CLEARED: 'No cleared matches yet',
+};
+
 const EMPTY: Record<Disposition, string> = {
-  PENDING: 'No matches are waiting. New sanctions screening results appear here.',
-  UNDER_REVIEW: 'Nothing needs review right now.',
-  ESCALATED: 'No matches have been escalated.',
-  CLEARED: 'No matches have been cleared yet.',
+  PENDING: 'New sanctions screening results appear here as they arrive.',
+  UNDER_REVIEW: 'Batch classification sets ambiguous matches aside here.',
+  ESCALATED: 'Matches you escalate are kept here with your decision.',
+  CLEARED: 'Matches cleared as false positives are kept here.',
 };
 
 export function AmlQueue() {
@@ -64,7 +71,11 @@ export function AmlQueue() {
   const actionable = view === 'PENDING' || view === 'UNDER_REVIEW';
 
   const columns: Column<Match>[] = [
-    { key: 'name', header: 'Matched name', cell: (m) => <RevealName name={m.matchedName} /> },
+    {
+      key: 'name',
+      header: 'Matched name',
+      cell: (m) => <RevealName name={m.matchedName} who={shortId(m.customerId)} />,
+    },
     {
       key: 'customer',
       header: 'Customer',
@@ -81,7 +92,7 @@ export function AmlQueue() {
     {
       key: 'confidence',
       header: 'Confidence',
-      cell: (m) => <span className="font-mono">{m.matchConfidence}%</span>,
+      cell: (m) => `${m.matchConfidence}%`,
     },
     {
       key: 'status',
@@ -99,6 +110,7 @@ export function AmlQueue() {
                 variant="secondary"
                 className="min-h-9 px-3 py-1"
                 onClick={() => setSelected(m)}
+                aria-label={`Review match for customer ${shortId(m.customerId)}`}
               >
                 Review
               </Button>
@@ -152,7 +164,7 @@ export function AmlQueue() {
           title="Matches couldn’t be loaded"
         />
       ) : query.data.items.length === 0 ? (
-        <EmptyState title="Nothing here">{EMPTY[view]}</EmptyState>
+        <EmptyState title={EMPTY_TITLE[view]}>{EMPTY[view]}</EmptyState>
       ) : (
         <>
           <DataTable
