@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Public_Sans } from 'next/font/google';
-import { headers } from 'next/headers';
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { cookies, headers } from 'next/headers';
+import { THEME_COOKIE, parseTheme } from '@/lib/theme';
 import './globals.css';
 
 // Self-hosted at build time by next/font: the browser never contacts a font CDN.
-const publicSans = Public_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  variable: '--font-public-sans',
+  variable: '--font-instrument-sans',
   display: 'swap',
 });
-const plexMono = IBM_Plex_Mono({
+// Only for machine-made values compared character by character: hashes, IDs, CKYC numbers.
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-plex-mono',
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
@@ -25,8 +27,13 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Reading the nonce forces dynamic rendering, which the per-request CSP requires.
   await headers();
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
-    <html lang="en" className={`${publicSans.variable} ${plexMono.variable}`}>
+    <html
+      lang="en"
+      data-theme={theme === 'system' ? undefined : theme}
+      className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}
+    >
       <body>
         <a
           href="#main"

@@ -52,7 +52,7 @@ export function RiskGauge({ score }: { score: number }) {
           fontSize="34"
           fontWeight="600"
           fill="var(--ink)"
-          fontFamily="var(--font-plex-mono)"
+          fontFamily="var(--font-jetbrains-mono)"
         >
           {clamped}
         </text>

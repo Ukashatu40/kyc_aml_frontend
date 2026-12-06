@@ -98,7 +98,6 @@ export function ChainRail({
                     'rail-link absolute left-1/2 top-7 -ml-px h-[calc(100%-0.25rem)]',
                     LINK_STYLE[link],
                   )}
-                  style={{ '--i': i } as React.CSSProperties}
                 />
               ) : null}
             </div>

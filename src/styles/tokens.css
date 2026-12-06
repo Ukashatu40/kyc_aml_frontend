@@ -1,65 +1,72 @@
 /*
- * Design tokens. Colours are named for what they are made of, and every
- * foreground/background pair used for text is checked against WCAG AA
- * (tests/unit/contrast.test.ts parses this file). Dark theme is a token swap.
+ * Design tokens: direction "Chain of Custody". The audit trail's hash chain is the identity, so
+ * custody blue marks links and the current place, seal green marks what is verified, and the rest
+ * stays quiet. Every foreground/background pair used for text is checked against WCAG AA
+ * (tests/unit/contrast.test.ts parses this file). Light is the default; dark follows the system
+ * unless the person picks a theme, which sets data-theme on <html>.
  */
 :root {
-  --graphite: #101820;
-  --slate: #4a5a6a;
-  --mist: #f4f6f8;
-  --paper: #ffffff;
-  --rule: #d5dce3;
-  --verdigris: #0b6e6e;
-  --seal-green: #1b7f4b;
-  --amber: #a15c07;
-  --oxblood: #a3262a;
+  --paper: #f7f8fa;
+  --ledger: #ffffff;
+  --ink-blue-black: #141a26;
+  --graphite: #4b5567;
+  --rule: #d9dee7;
+  --custody-blue: #2347a8;
+  --seal-green: #1d7a50;
+  --hold-amber: #9a5b00;
+  --break-red: #b42318;
 
-  --canvas: var(--mist);
-  --surface: var(--paper);
-  --ink: var(--graphite);
-  --ink-muted: var(--slate);
+  --canvas: var(--paper);
+  --surface: var(--ledger);
+  --ink: var(--ink-blue-black);
+  --ink-muted: var(--graphite);
   --border: var(--rule);
-  --primary: var(--verdigris);
+  --primary: var(--custody-blue);
   --on-primary: #ffffff;
   --verified: var(--seal-green);
-  --attention: var(--amber);
-  --danger: var(--oxblood);
-  --focus: var(--verdigris);
+  --attention: var(--hold-amber);
+  --danger: var(--break-red);
+  --focus: var(--custody-blue);
+  --link-pending: #8a94a6;
 
-  --radius-control: 6px;
-  --radius-surface: 10px;
-  --shadow-raised: 0 1px 2px rgb(16 24 32 / 0.08);
-  --shadow-overlay: 0 12px 32px rgb(16 24 32 / 0.18);
+  --radius-control: 8px;
+  --radius-surface: 14px;
+  --shadow-overlay: 0 16px 40px rgb(20 26 38 / 0.16);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --canvas: #0e1419;
-    --surface: #151d25;
-    --ink: #e6ebf0;
-    --ink-muted: #9aa9b7;
-    --border: #2a3642;
-    --primary: #4fb3b3;
-    --on-primary: #0e1419;
-    --verified: #5cc08a;
-    --attention: #e0a04a;
-    --danger: #f28b8f;
-    --focus: #4fb3b3;
-    --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.55);
+    --canvas: #0e131b;
+    --surface: #151c27;
+    --ink: #e6eaf1;
+    --ink-muted: #a0abbd;
+    --border: #2a3445;
+    --primary: #93abf2;
+    --on-primary: #0e131b;
+    --verified: #5cc28e;
+    --attention: #e7a74b;
+    --danger: #f2867e;
+    --focus: #93abf2;
+    --link-pending: #5d6a80;
+    --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.55);
+    color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --canvas: #0e1419;
-  --surface: #151d25;
-  --ink: #e6ebf0;
-  --ink-muted: #9aa9b7;
-  --border: #2a3642;
-  --primary: #4fb3b3;
-  --on-primary: #0e1419;
-  --verified: #5cc08a;
-  --attention: #e0a04a;
-  --danger: #f28b8f;
-  --focus: #4fb3b3;
+  --canvas: #0e131b;
+  --surface: #151c27;
+  --ink: #e6eaf1;
+  --ink-muted: #a0abbd;
+  --border: #2a3445;
+  --primary: #93abf2;
+  --on-primary: #0e131b;
+  --verified: #5cc28e;
+  --attention: #e7a74b;
+  --danger: #f2867e;
+  --focus: #93abf2;
+  --link-pending: #5d6a80;
+  --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
 }
