@@ -84,6 +84,11 @@ provider by replacing `src/lib/auth/demo-token.ts` and the sign-in page (see
 `DEMO_JWT_SECRET`, and point `BACKEND_URL` at a backend running `VENDOR_MODE=simulated`.
 Use HTTPS (the session cookie is `Secure` in production) and put a rate limiter in front.
 
+The free hosted demo runs this console on Vercel (Hobby) against the backend on Render; the full
+recipe, including the shared `JWT_SECRET` / `DEMO_JWT_SECRET`, is in the backend's
+`docs/deployment.md`. On Vercel set `BACKEND_URL`, `DEMO_MODE=true`, `DEMO_JWT_SECRET` and
+`SESSION_SECRET` as Production environment variables; the Dockerfile is not used there.
+
 ## Documentation
 
 - `docs/screens.md`: every route, its roles and its designed states
