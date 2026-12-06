@@ -11,7 +11,7 @@ export default async function MePage() {
   if (!session.customerId) redirect('/sign-in');
   return (
     <>
-      <h1 className="text-2xl font-semibold">Your verification</h1>
+      <h1 className="text-title font-semibold">Your verification</h1>
       <div className="mt-6">
         <PortalView customerId={session.customerId} />
       </div>

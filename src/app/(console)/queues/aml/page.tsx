@@ -8,7 +8,7 @@ export default async function AmlQueuePage() {
   await requireAccess('/queues/aml');
   return (
     <>
-      <h1 className="text-2xl font-semibold">AML queue</h1>
+      <h1 className="text-title font-semibold">AML queue</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         Possible sanctions matches awaiting a decision. Names stay hidden until you choose to show
         them.

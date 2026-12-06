@@ -15,7 +15,7 @@ export default function GlobalError({
   }, [error]);
   return (
     <main id="main" className="mx-auto max-w-xl px-4 py-16">
-      <h1 className="text-2xl font-semibold">Something went wrong</h1>
+      <h1 className="text-title font-semibold">Something went wrong</h1>
       <p className="mt-3 text-ink-muted">
         The page couldn’t be shown. Try again; if it keeps happening, quote the reference below.
       </p>

@@ -176,7 +176,10 @@ export function RequestDetail({ requestId, viewer }: { requestId: string; viewer
       {needsDecision ? <ManualReviewPanel requestId={requestId} /> : null}
 
       {canRetry ? (
-        <section aria-labelledby="retry-h" className="border-l-2 border-attention pl-4">
+        <section
+          aria-labelledby="retry-h"
+          className="rounded-surface border border-border bg-surface p-5 sm:p-6"
+        >
           <h2 id="retry-h" className="text-lg font-semibold">
             A provider was unavailable
           </h2>

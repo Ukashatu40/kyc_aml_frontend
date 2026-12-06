@@ -11,7 +11,7 @@ export function SignInForm({ returnTo }: { returnTo?: string }) {
     <form
       action={action}
       noValidate
-      className="mt-8 space-y-6"
+      className="space-y-6"
       aria-describedby={state.error ? 'form-error' : undefined}
     >
       {returnTo ? <input type="hidden" name="returnTo" value={returnTo} /> : null}
@@ -21,7 +21,7 @@ export function SignInForm({ returnTo }: { returnTo?: string }) {
         {ROLES.map((r) => (
           <label
             key={r}
-            className="flex cursor-pointer items-start gap-3 rounded-surface border border-border bg-surface p-4 has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary"
+            className="flex cursor-pointer items-start gap-3 rounded-surface border border-border bg-surface p-4 hover:border-ink-muted has-[:checked]:border-primary has-[:checked]:ring-1 has-[:checked]:ring-primary"
           >
             <input
               type="radio"

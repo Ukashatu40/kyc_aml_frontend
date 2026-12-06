@@ -8,7 +8,7 @@ export default async function ReviewQueuePage() {
   await requireAccess('/queues/reviews');
   return (
     <>
-      <h1 className="text-2xl font-semibold">Review queue</h1>
+      <h1 className="text-title font-semibold">Review queue</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         Verifications held for an officer’s decision, such as enhanced due diligence or a sanctions
         match. Open one to read the evidence and decide.

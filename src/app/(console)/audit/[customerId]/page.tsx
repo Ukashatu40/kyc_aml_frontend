@@ -12,7 +12,7 @@ export default async function AuditPage({ params }: { params: Promise<{ customer
   await requireAccess(`/audit/${customerId}`);
   return (
     <>
-      <h1 className="text-2xl font-semibold">Audit trail</h1>
+      <h1 className="text-title font-semibold">Audit trail</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         Everything recorded for this customer, in the order it happened. Details can contain
         personal data, so each is shown only when you ask.

@@ -8,7 +8,7 @@ export default async function RbiReportPage() {
   await requireAccess('/reports/rbi');
   return (
     <>
-      <h1 className="text-2xl font-semibold">Inspection report</h1>
+      <h1 className="text-title font-semibold">Inspection report</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         For an on-site inspection: pick the customers an inspector asked about and get each one’s
         complete event history with a chain check.

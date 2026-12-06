@@ -12,7 +12,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   const session = await requireAccess(`/customers/${id}`);
   return (
     <>
-      <h1 className="text-2xl font-semibold">Customer</h1>
+      <h1 className="text-title font-semibold">Customer</h1>
       <div className="mt-6">
         <CustomerDetail customerId={id} viewer={session.role} />
       </div>

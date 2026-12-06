@@ -12,7 +12,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
   const session = await requireAccess(`/requests/${id}`);
   return (
     <>
-      <h1 className="text-2xl font-semibold">Verification request</h1>
+      <h1 className="text-title font-semibold">Verification request</h1>
       <div className="mt-6">
         <RequestDetail requestId={id} viewer={session.role} />
       </div>

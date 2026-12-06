@@ -89,7 +89,10 @@ export function ErasureDetail({ requestId }: { requestId: string }) {
         ) : (
           <ul className="mt-3 space-y-3">
             {r.legalHolds.map((h) => (
-              <li key={`${h.holdType}-${h.reason}`} className="border-l-2 border-attention pl-4">
+              <li
+                key={`${h.holdType}-${h.reason}`}
+                className="rounded-control border border-border bg-surface p-4"
+              >
                 <p className="font-medium">{HOLD_LABEL[h.holdType]}</p>
                 <p className="text-sm text-ink-muted">{h.reason}</p>
                 <p className="text-sm text-ink-muted">
@@ -117,7 +120,10 @@ export function ErasureDetail({ requestId }: { requestId: string }) {
           ) : null}
         </section>
       ) : (
-        <section aria-labelledby="exec-h" className="border-l-2 border-attention pl-4">
+        <section
+          aria-labelledby="exec-h"
+          className="rounded-surface border border-border bg-surface p-5 sm:p-6"
+        >
           <h2 id="exec-h" className="text-lg font-semibold">
             Evaluate and execute
           </h2>

@@ -9,7 +9,7 @@ export default async function ForbiddenPage() {
   const session = await getSession();
   return (
     <main id="main" className="mx-auto max-w-xl px-4 py-16">
-      <h1 className="text-2xl font-semibold">You don’t have access to this page</h1>
+      <h1 className="text-title font-semibold">You don’t have access to this page</h1>
       <p className="mt-3 text-ink-muted">
         Your role can’t open it. If you need it, ask an administrator to change your role.
       </p>

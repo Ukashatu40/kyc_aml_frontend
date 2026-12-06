@@ -2,7 +2,7 @@ export function SignInUnavailable() {
   const isDev = process.env.NODE_ENV !== 'production';
   return (
     <main id="main" className="mx-auto max-w-xl px-4 py-16">
-      <h1 className="text-2xl font-semibold">Sign-in isn’t available</h1>
+      <h1 className="text-title font-semibold">Sign-in isn’t available</h1>
       <p className="mt-3 text-ink-muted">
         This deployment isn’t connected to a way of signing in. An administrator needs to connect it
         to your organisation’s identity provider.

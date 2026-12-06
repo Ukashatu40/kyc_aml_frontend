@@ -48,7 +48,10 @@ export function ManualReviewPanel({ requestId }: { requestId: string }) {
   const serverError = review.error ? asAppError(review.error) : null;
 
   return (
-    <section aria-labelledby="review-h" className="border-l-2 border-attention pl-4">
+    <section
+      aria-labelledby="review-h"
+      className="rounded-surface border border-border bg-surface p-5 sm:p-6"
+    >
       <h2 id="review-h" className="text-lg font-semibold">
         Officer decision
       </h2>

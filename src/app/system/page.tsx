@@ -10,7 +10,7 @@ export default async function SystemPage() {
   const isStaff = session?.role === 'compliance_officer' || session?.role === 'ops_admin';
   return (
     <AppShell session={session}>
-      <h1 className="text-2xl font-semibold">System status</h1>
+      <h1 className="text-title font-semibold">System status</h1>
       <p className="mt-2 max-w-prose text-ink-muted">
         Whether the verification providers and the database are responding. Open this first if a
         verification is taking longer than expected.

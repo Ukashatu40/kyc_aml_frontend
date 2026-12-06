@@ -16,7 +16,7 @@ export default async function NewRequestPage({
   const { customerId } = await searchParams;
   return (
     <>
-      <h1 className="text-2xl font-semibold">Start verification</h1>
+      <h1 className="text-title font-semibold">Start verification</h1>
       <div className="mt-6">
         {isUuid(customerId) ? (
           <InitiateForm customerId={customerId} />

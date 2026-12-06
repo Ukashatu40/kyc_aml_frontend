@@ -12,7 +12,7 @@ export default async function ErasureRequestPage({ params }: { params: Promise<{
   await requireAccess(`/erasure/${id}`);
   return (
     <>
-      <h1 className="text-2xl font-semibold">Erasure request</h1>
+      <h1 className="text-title font-semibold">Erasure request</h1>
       <div className="mt-6">
         <ErasureDetail requestId={id} />
       </div>
