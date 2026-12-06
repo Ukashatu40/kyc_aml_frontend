@@ -1,19 +1,14 @@
-import { ROLE_LABELS } from '@/lib/auth/roles';
+import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { requireAccess } from '@/lib/auth/guard';
-import { HomeSystemStrip } from '@/features/health/home-strip';
+import { homeFor } from '@/lib/auth/route-policy';
+import { Today } from '@/features/home/today';
+
+export const metadata: Metadata = { title: 'Today' };
 
 export default async function HomePage() {
   const session = await requireAccess('/');
-  return (
-    <>
-      <h1 className="text-2xl font-semibold">Welcome, {session.displayName}</h1>
-      <p className="mt-2 max-w-prose text-ink-muted">
-        You are signed in as {ROLE_LABELS[session.role].name.toLowerCase()}.{' '}
-        {ROLE_LABELS[session.role].summary}
-      </p>
-      <div className="mt-8">
-        <HomeSystemStrip />
-      </div>
-    </>
-  );
+  // A customer's home is their own verification, not the staff work list.
+  if (session.role === 'customer') redirect(homeFor(session.role));
+  return <Today userRole={session.role} />;
 }
