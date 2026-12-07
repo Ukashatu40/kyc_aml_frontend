@@ -1,9 +1,20 @@
 import 'server-only';
 import { z } from 'zod';
 
+/**
+ * The BFF appends `/api/v1/<path>`, so the base must be the bare origin. A trailing slash or a
+ * pasted `/api/v1` suffix would otherwise turn every call into a backend 404.
+ */
+export function normaliseBackendUrl(url: string): string {
+  return url
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/\/api\/v1$/, '');
+}
+
 const schema = z
   .object({
-    BACKEND_URL: z.url(),
+    BACKEND_URL: z.url().transform(normaliseBackendUrl),
     DEMO_MODE: z
       .enum(['true', 'false'])
       .default('false')
